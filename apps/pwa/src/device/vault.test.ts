@@ -507,6 +507,8 @@ describe("reviewer round 1 fixes", () => {
     }
     await rawPut({ ...record, unlockFailures: { count: 2, lastAt: 5_000_000 } });
     const device = await unlockDevice({ store, passkey, passphrase: "abcd1234", now: () => 1_000 });
+    expect(device.locked).toBe(false);
+    expect((await store.load())?.unlockFailures).toBeUndefined();
     device.lock();
   });
 

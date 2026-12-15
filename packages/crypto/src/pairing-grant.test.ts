@@ -99,7 +99,8 @@ describe("typed grant helpers — round trip", () => {
     for (const value of Object.values(paraGrant)) {
       expect(paraBlob).not.toContain(value);
     }
-    for (const field of ["wrappedMasterKeyB64", "wrappedDekB64", "teacher", "para", "{"]) {
+    // Long names only: a 2-byte string such as `"{` turns up in random ciphertext by chance.
+    for (const field of ["wrappedMasterKeyB64", "wrappedDekB64", "teacher", "para"]) {
       expect(teacherBlob.includes(`"${field}`)).toBe(false);
       expect(paraBlob.includes(`"${field}`)).toBe(false);
     }
