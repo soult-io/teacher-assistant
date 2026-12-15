@@ -542,9 +542,15 @@ describe("reviewer round 1 fixes", () => {
   it("composed and decomposed accents unlock the same vault (NFC)", async () => {
     const store = new DeviceStore();
     const composed = "caf\u00e9bleu7";
-    const { passkey } = await enrollTierW(store, composed);
-    const device = await unlockDevice({ store, passkey, passphrase: "cafe\u0301bleu7" });
+    const decomposed = "cafe\u0301bleu7";
+    expect(decomposed).not.toBe(composed);
+    const { passkey, device: enrolled } = await enrollTierW(store, composed);
+    const device = await unlockDevice({ store, passkey, passphrase: decomposed });
+    // Ed25519 is deterministic: equal signatures mean the same signing key came out of the vault.
+    const message = utf8("same vault");
+    expect(device.sign(message)).toEqual(enrolled.sign(message));
     device.lock();
+    enrolled.lock();
   });
 });
 

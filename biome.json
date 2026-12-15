@@ -15,6 +15,7 @@
       "!**/dev-dist",
       "!**/coverage",
       "!docs",
+      "!.github/test-integrity",
       "!pnpm-lock.yaml",
       "!tools/verify-dashboard/engine/template.html"
     ]
