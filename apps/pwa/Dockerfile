@@ -21,7 +21,7 @@ ARG VITE_TA_SYNTHETIC=""
 RUN pnpm -r --filter @teacher-assistant/pwa... run build
 
 ## ---- runtime: unprivileged nginx serving the static shell ----
-FROM nginxinc/nginx-unprivileged:1.30-alpine AS runtime
+FROM nginx/nginx-unprivileged:1.30-alpine AS runtime
 COPY apps/pwa/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/apps/pwa/dist /usr/share/nginx/html
 EXPOSE 8080
